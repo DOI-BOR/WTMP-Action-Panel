@@ -9,7 +9,8 @@ dependencyResolutionManagement {
 
         // Route only gov.usbr.wq artifacts to GitHub Packages
         exclusiveContent {
-            forRepository {
+            forRepositories (
+            mavenLocal(),
                 maven {
                     name = 'GitHubPackages'
                     url = uri('https://maven.pkg.github.com/doi-bor/Merlin-to-HEC')
@@ -18,12 +19,13 @@ dependencyResolutionManagement {
                         password = System.getenv("GITHUB_TOKEN")
                     }
                 }
-            }
+            )
             filter { includeModule('gov.usbr.wq', 'merlin-data-exchange') }
         }
         // Route only gov.usbr.wq artifacts to GitHub Packages
         exclusiveContent {
-            forRepository {
+            forRepositories (
+            mavenLocal(),
                 maven {
                     name = 'GitHubPackages'
                     url = uri('https://maven.pkg.github.com/doi-bor/WTMP-Git-Library')
@@ -32,7 +34,7 @@ dependencyResolutionManagement {
                         password = System.getenv("GITHUB_TOKEN")
                     }
                 }
-            }
+            )
             filter { includeModule('usbr.wat.plugins', 'usbr-git-library') }
         }
         maven {
@@ -44,15 +46,55 @@ dependencyResolutionManagement {
             }
         }
         maven {
+            name = 'GitHub Mirror'
+            url = uri('https://maven.pkg.github.com/doi-bor/WTMP-HEC-Internal')
+            credentials {
+                        username = System.getenv("GITHUB_ACTOR")
+                        password = System.getenv("GITHUB_TOKEN")
+                    }
+        }
+        maven {
             url = uri('https://www.hec.usace.army.mil/nexus/repository/maven-public')
+        }
+        maven {
+            name = 'GitHub Mirror'
+            url = uri('https://maven.pkg.github.com/doi-bor/WTMP-HEC-Public')
+            credentials {
+                        username = System.getenv("GITHUB_ACTOR")
+                        password = System.getenv("GITHUB_TOKEN")
+                    }
         }
         maven {
             url 'https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/'
         }
         maven {
+            name = 'GitHub Mirror'
+            url = uri('https://maven.pkg.github.com/doi-bor/WTMP-Jaspersoft')
+            credentials {
+                        username = System.getenv("GITHUB_ACTOR")
+                        password = System.getenv("GITHUB_TOKEN")
+                    }
+        }
+        maven {
             /* GeoTools */
             url 'https://repo.osgeo.org/repository/release/'
         }
+        maven {
+            name = 'GitHub Mirror'
+            url = uri('https://maven.pkg.github.com/doi-bor/WTMP-OSGeo')
+            credentials {
+                        username = System.getenv("GITHUB_ACTOR")
+                        password = System.getenv("GITHUB_TOKEN")
+                    }
+        }
         mavenCentral()
+        maven {
+            name = 'GitHub Mirror'
+            url = uri('https://maven.pkg.github.com/doi-bor/WTMP-Maven-Central')
+            credentials {
+                        username = System.getenv("GITHUB_ACTOR")
+                        password = System.getenv("GITHUB_TOKEN")
+                    }
+        }
     }
 }
